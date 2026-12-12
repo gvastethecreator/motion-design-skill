@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Motion composition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The root owns the format and clock: change these attributes, then recompose for the new aspect. -->
+  <main id="stage" data-composition-id="main" data-width="1920" data-height="1080" data-fps="60" data-duration="9">
+    <!-- .impact takes shake and punch from moves.js impacts(); .camera takes timeline moves. Never tween both on one element. -->
+    <div class="impact">
+      <div class="camera">
+        <canvas class="field" width="1920" height="1080" aria-hidden="true"></canvas>
+        <section class="act1">
+          <p class="kicker">One clock</p>
+          <h1 class="title">Every frame<br>is a decision.</h1>
+        </section>
+        <section class="act2">
+          <p class="now">NOW</p>
+          <p class="words"><span>Seek.</span><span>Render.</span><span>Ship.</span></p>
+        </section>
+        <section class="end">
+          <p class="big"><span class="num">00</span> fps</p>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="sub">Seek any time. Render any rate.</p>
+        </section>
+      </div>
+    </div>
+    <div class="flash" aria-hidden="true"></div>
+  </main>
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="node_modules/gsap/dist/SplitText.min.js"></script>
+  <script type="module" src="scene.js"></script>
+</body>
+</html>

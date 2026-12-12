@@ -1,0 +1,22 @@
+[
+  {"query": "Make a 15-second hype reel for our product drop, aggressive and beat-synced, exported at 60 fps.", "should_trigger": true},
+  {"query": "Create a calm, elegant logo reveal and render it as an MP4 and a transparent overlay.", "should_trigger": true},
+  {"query": "Hazme una animación de tipografía cinética para Reels en 9:16, rápida pero legible.", "should_trigger": true},
+  {"query": "Animate this keynote deck with magic-move style transitions between slides.", "should_trigger": true},
+  {"query": "Our landing page hero needs a scroll-driven animated story that feels smooth and premium.", "should_trigger": true},
+  {"query": "This rendered animation stutters and the text wobbles at the end of each move; fix the motion.", "should_trigger": true},
+  {"query": "Build an animated data visualization explainer that transitions between three chart states.", "should_trigger": true},
+  {"query": "Produce a 30-second explainer with narration, captions, and sound design from these HTML assets.", "should_trigger": true},
+  {"query": "Export my GSAP animation to a frame-perfect 60 fps video with motion blur.", "should_trigger": true},
+  {"query": "Make a seamless 8-second ambient loop for a stage LED wall.", "should_trigger": true},
+  {"query": "Este video promocional se siente plano, dale más punch y energía a las animaciones.", "should_trigger": true},
+  {"query": "Add a hover state transition to this single dropdown menu component.", "should_trigger": false},
+  {"query": "What is the GSAP API for registering the ScrollTrigger plugin?", "should_trigger": false},
+  {"query": "Generate one still poster image for our launch.", "should_trigger": false},
+  {"query": "Write a video script only; do not design or produce any media.", "should_trigger": false},
+  {"query": "Convert this YouTube video to an MP3 and give me the transcript.", "should_trigger": false},
+  {"query": "Name the animation effect where a card flips to reveal its back.", "should_trigger": false},
+  {"query": "Make a p5.js generative art sketch I can tweak live in the browser.", "should_trigger": false},
+  {"query": "Turn this video into ASCII art for a terminal.", "should_trigger": false},
+  {"query": "Pick a color palette for our brand guidelines.", "should_trigger": false}
+]

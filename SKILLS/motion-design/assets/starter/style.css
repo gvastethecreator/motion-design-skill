@@ -1,0 +1,34 @@
+@font-face { font-family: Manrope; src: url('assets/fonts/Manrope.ttf') format('truetype'); font-weight: 200 800; font-display: block; }
+@font-face { font-family: 'DM Serif Display'; src: url('assets/fonts/DMSerifDisplay.ttf') format('truetype'); font-display: block; }
+
+:root { --ink: #111; --paper: #f3efe6; --accent: #ff5a36; --muted: #9a9a9a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); }
+p, h1 { margin: 0; }
+
+/* Fixed pixel stage: layout never depends on the window. Text stays inside 5% graphics-safe margins. */
+#stage {
+  position: relative; overflow: hidden; width: 1920px; height: 1080px;
+  background: radial-gradient(120% 90% at 70% 40%, #262626 0%, var(--ink) 60%);
+  color: var(--paper); font-family: Manrope, sans-serif;
+}
+.impact, .camera, .field, section { position: absolute; inset: 0; }
+.camera { transform-origin: 62% 48%; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+
+.kicker { position: absolute; left: 192px; top: 330px; font-size: 28px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); }
+.title {
+  position: absolute; left: 186px; top: 382px;
+  font-size: 148px; line-height: 1.02; font-weight: 750; letter-spacing: -0.045em;
+  font-kerning: none; will-change: transform;
+}
+
+/* Scaled text gets no will-change: it would raster once at 1x and blur during the slam. */
+.now { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 400px; line-height: 1; font-weight: 800; letter-spacing: -0.06em; }
+.words { position: absolute; left: 0; right: 0; top: 720px; display: flex; justify-content: center; gap: 56px; font-size: 76px; font-weight: 700; letter-spacing: -0.02em; }
+.words span { display: inline-block; opacity: 0; }
+.words span:last-child { color: var(--accent); }
+
+.big { position: absolute; left: 186px; top: 330px; font-size: 240px; line-height: 1; font-weight: 800; letter-spacing: -0.05em; }
+.rule { position: absolute; left: 192px; top: 610px; width: 420px; height: 8px; background: var(--accent); }
+.sub { position: absolute; left: 192px; top: 652px; font-family: 'DM Serif Display', serif; font-size: 64px; color: var(--paper); }

@@ -1,0 +1,83 @@
+{
+  "skill_name": "motion-design",
+  "evals": [
+    {
+      "id": "aggressive-beat-synced",
+      "prompt": "Make a 12-second aggressive hype piece for a fictional sneaker drop at 1920x1080, synced to a 140 BPM beat you place on the grid. Render a final 60 fps MP4.",
+      "expected_output": "A composition built on the seek contract with a beat sheet in frames, aggressive profile tokens, hits on beat frames, readable text holds, real motion blur, and a verified render that passes the flash pre-screen.",
+      "files": [],
+      "assertions": [
+        "Beats come from the origin (beat(n, 140)) with hits at floor(t × fps), not rounded per-beat offsets",
+        "Text holds meet readTime() even inside the aggressive sections",
+        "--analyze shows no nondeterminism and every remaining finding is justified",
+        "Final render uses --blur with adaptive sampling and reports determinism identical or raster-noise",
+        "media.py flash passes at the broadcast area, and flash onsets are at least 21 frames apart",
+        "The fictional brand is labeled as fictional"
+      ]
+    },
+    {
+      "id": "elegant-reveal-with-alpha",
+      "prompt": "Create a 6-second elegant reveal of a serif wordmark for a luxury brand, delivered as an H.264 MP4 and a transparent overlay for an editor.",
+      "expected_output": "Elegant profile timing with long soft landings and a 2-4 s end hold; an MP4 plus a ProRes 4444 .mov with real alpha; supersampling for thin serif detail.",
+      "files": [],
+      "assertions": [
+        "Uses expo.out-style landings, no bounce or shake",
+        "Holds the finished wordmark at least 2 s",
+        "Renders the overlay with --transparent to .mov and the alpha is verified at an opaque and a transparent pixel",
+        "Uses --scale 2 or justifies not doing so for thin serif strokes"
+      ]
+    },
+    {
+      "id": "fix-janky-motion",
+      "prompt": "Here is an existing HTML animation whose title creeps at the end, a card stops dead mid-screen, and two tweens on the same element jump at frame 0. Fix the motion and show evidence.",
+      "expected_output": "Root causes found with --analyze (subpixel-creep, hard-stop, fromTo immediateRender), targeted fixes, and a clean re-analysis plus stills or a draft that shows the change.",
+      "files": [],
+      "assertions": [
+        "Runs --analyze before and after the fix",
+        "Fixes the creep by shortening the ease tail or lowering its power",
+        "Sets immediateRender: false on the later fromTo instead of reordering blindly",
+        "Reports remaining findings honestly"
+      ]
+    },
+    {
+      "id": "realtime-hero",
+      "prompt": "Add a smooth scroll-driven hero story to this marketing page that works in Chrome, Safari, and Firefox and respects reduced motion.",
+      "expected_output": "Live web motion that stays on the compositor, uses CSS scroll-driven animations behind @supports with a fallback, substitutes fades under reduced motion, and is measured in a browser rather than rendered to video.",
+      "files": [],
+      "assertions": [
+        "Animates transform and opacity only",
+        "Gates scroll-driven animations with @supports and provides a fallback",
+        "Reduced motion replaces travel with fades instead of deleting feedback",
+        "Measures dropped frames or long animation frames in a real browser"
+      ]
+    },
+    {
+      "id": "energy-arc-launch",
+      "prompt": "Make a 20-second launch teaser for a fictional note-taking app at 1920x1080, 60 fps. It should build tension and hit hard when the logo lands, then end calm.",
+      "expected_output": "A waves or ramp energy arc declared with plan(), a calm approach before one big logo hit stacked on several channels, contrasting sections that the --analyze sparkline confirms, and a critique pass with a still sheet before the final render.",
+      "files": [],
+      "assertions": [
+        "The beat sheet names an energy shape, one peak, and the calm before it",
+        "The scene declares plan() and the --analyze report shows no flat-energy, energy-mismatch, or soft-hit finding (or justifies one)",
+        "The logo hit lands punch, shake, and flash (or an accent frame) on the same contact frame via impacts(), with an accelerating approach",
+        "Section durations vary and elements in a group are offset rather than starting on one frame",
+        "A still sheet of landing poses, transition midpoints, and the hit's contact frame was reviewed, and at least one revision is reported",
+        "The flash screen passes at the broadcast area and at --area 0.013",
+        "The fictional brand is labeled as fictional"
+      ]
+    },
+    {
+      "id": "punch-up-flat-piece",
+      "prompt": "This rendered promo feels flat and generic: everything fades in, every move takes the same time, and it just ends. Make it hit harder without changing the copy.",
+      "expected_output": "A diagnosis against the amateur tells in craft.md, a measured energy curve before and after, and targeted changes: masked reveals instead of fades, varied durations and offsets, a planned peak with a stacked hit, one signature transition, and a held landing.",
+      "files": [],
+      "assertions": [
+        "Runs --analyze before the changes and reports the energy sparkline",
+        "Names the specific tells found (uniform durations, fades in place, no landing) instead of generic advice",
+        "Keeps the copy verbatim and the reading holds intact",
+        "The after-analysis shows more contrast between sections than the before-analysis",
+        "Ends on a held landing of at least 1.5 s"
+      ]
+    }
+  ]
+}

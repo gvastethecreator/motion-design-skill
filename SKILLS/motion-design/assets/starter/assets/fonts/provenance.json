@@ -1,0 +1,23 @@
+{
+  "assets": [
+    {
+      "path": "DMSerifDisplay.ttf",
+      "source": "https://github.com/google/fonts/blob/main/ofl/dmserifdisplay/DMSerifDisplay-Regular.ttf",
+      "cost": "No purchase",
+      "sha256": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616",
+      "transformation": "Original font bytes; filename simplified",
+      "git_blob": "bc5ed0cea657f264ea9c2a11a54da62ed619c5da",
+      "license": "SIL Open Font License 1.1; adjacent OFL file"
+    },
+    {
+      "path": "Manrope.ttf",
+      "source": "https://github.com/google/fonts/blob/main/ofl/manrope/Manrope%5Bwght%5D.ttf",
+      "cost": "No purchase",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "transformation": "Original font bytes; filename simplified",
+      "git_blob": "75274da58537d6123b14f2cd0c355ad4681fc2b3",
+      "license": "SIL Open Font License 1.1; adjacent OFL file"
+    }
+  ],
+  "retrieved": "2026-09-30"
+}

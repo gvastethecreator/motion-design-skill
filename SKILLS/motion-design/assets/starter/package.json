@@ -1,0 +1,9 @@
+{
+  "name": "motion-composition",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "gsap": "3.15.0"
+  }
+}

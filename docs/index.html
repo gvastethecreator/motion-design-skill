@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Motion Design — A skill for coding agents</title>
+  <meta name="description" content="Direct, animate and render motion with your coding agent. Explore three 3D loops, six motion studies and an interactive easing playground.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="Motion Design — A skill for coding agents">
+  <meta property="og:description" content="From a written brief to a frame-accurate film. Watch the reel and try the motion studies.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gvastethecreator.github.io/motion-design-skill/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An orange sculpture of 180 folded ribs beside the words Motion Design.">
+  <meta property="og:url" content="https://gvastethecreator.github.io/motion-design-skill/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gvastethecreator.github.io/motion-design-skill/">
+  <link rel="icon" href="icon.svg">
+  <link rel="preload" href="assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/coil.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7.5 4v16m9-16v16" stroke-width="5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><path d="M7 6.5V3h13v13h-3.5"/><rect x="3" y="8" width="12" height="13" rx="2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M3 12 9 18 21 5"/></symbol>
+    <symbol id="star" viewBox="0 0 64 64"><path d="M32 0v64M0 32h64M9.37 9.37l45.26 45.26m0-45.26L9.37 54.63" stroke-width="10"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.17c-3.23.7-3.91-1.38-3.91-1.38-.53-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.39.96.11-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .97-.31 3.2 1.19a11.06 11.06 0 0 1 5.82 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.61.23 2.79.11 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.32 5.73.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <header id="top" class="wrap">
+    <a class="brand" href="#top"><img src="icon.svg" width="42" height="35" alt="">Motion Design</a>
+    <nav aria-label="Main"><a href="#showcase">Showcase</a><a href="#playground">Playground</a><a href="#install">Install</a></nav>
+    <a class="github" href="https://github.com/gvastethecreator/motion-design-skill"><svg><use href="#git"/></svg>GitHub <svg><use href="#up"/></svg></a>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="heading">
+      <div class="stage">
+        <div class="intro">
+          <div class="eyebrow"><i></i> Open-source agent skill</div>
+          <h1 id="heading">Motion<svg class="asterisk" aria-hidden="true"><use href="#star"/></svg><br>Design</h1>
+          <p>Direct, animate, and render frame-perfect motion with your coding agent.</p>
+          <div class="actions">
+            <a class="primary" href="#install"><svg viewBox="0 0 24 24"><path d="m3 6 6 6-6 6m8 0h10"/></svg>Install skill</a>
+            <button class="watch" id="reel"><span><svg><use href="#play"/></svg></span>Watch reel <small>0:24</small></button>
+          </div>
+        </div>
+        <div class="sculpture">
+          <video id="form" tabindex="-1" muted loop playsinline preload="none" poster="assets/coil.webp" aria-label="Coil, a rotating trefoil of 180 vermilion fins"></video>
+        </div>
+      </div>
+      <div class="transport" role="group" aria-label="3D loop controls">
+        <button class="toggle circle" id="toggle" aria-label="Play animation"><svg><use href="#play"/></svg></button>
+        <span class="time" id="now">00:00:00</span>
+        <div class="ruler">
+          <div class="marks"></div><div class="head"></div>
+          <input type="range" aria-label="Animation frame" id="seek" min="0" max="239" value="0">
+        </div>
+        <span class="time end">00:08:00</span>
+        <div class="selection"><span class="num" id="number">01 / 03</span><span id="name" aria-live="polite">Coil</span></div>
+        <div class="steps"><button class="circle" id="prev" aria-label="Previous sculpture"><svg><use href="#arrow"/></svg></button>
+          <button class="circle" id="next" aria-label="Next sculpture"><svg><use href="#arrow"/></svg></button></div>
+      </div>
+    </section>
+    <section class="wrap section" id="showcase" aria-labelledby="show-title">
+      <div class="eyebrow"><i></i> Showcase</div>
+      <div class="title-row"><h2 id="show-title">Motion studies<span>.</span></h2>
+        <button id="previews" class="text-button" aria-pressed="false"><svg><use href="#play"/></svg><span>Play previews</span></button></div>
+      <div id="grid"></div>
+      <noscript><p>Watch the <a href="assets/reel.mp4">24-second showreel</a>. Enable JavaScript to try the live studies.</p></noscript>
+    </section>
+    <section class="wrap section" id="playground" aria-labelledby="play-title">
+      <div class="eyebrow"><i></i> Playground</div>
+      <h2 id="play-title">Feel the timing<span>.</span></h2>
+      <div class="lab">
+        <div class="settings">
+          <p>One move, four curves. Change the duration and watch how each one lands.</p>
+          <label for="duration">Duration <output for="duration" id="ms">900 ms</output></label>
+          <input id="duration" type="range" min="200" max="2000" step="50" value="900">
+          <button class="primary" id="race"><svg><use href="#play"/></svg>Play comparison</button>
+        </div>
+        <div class="tracks" aria-label="Easing demonstrations"></div>
+      </div>
+    </section>
+    <section class="install section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="eyebrow"><i></i> Install</div>
+        <h2 id="install-title">Make it move<svg class="asterisk" aria-hidden="true"><use href="#star"/></svg></h2>
+        <p>Run this in your project. Select your agent, then give it a brief.</p>
+        <div class="command"><code id="cli">npx skills add gvastethecreator/motion-design-skill</code>
+          <button aria-label="Copy install command" data-copy="cli"><svg><use href="#copy"/></svg></button>
+        </div>
+        <div class="install-links"><a href="https://github.com/gvastethecreator/motion-design-skill#quick-start">Setup guide <svg><use href="#up"/></svg></a>
+          <a href="https://github.com/gvastethecreator/motion-design-skill/tree/main/SKILLS/motion-design">Skill files <svg><use href="#up"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><img src="icon.svg" width="42" height="35" alt="">Motion Design</a>
+    <a href="https://github.com/gvastethecreator">By Cristian</a>
+    <a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+  <dialog id="viewer" aria-labelledby="work-title">
+    <div class="viewer-top"><h3 id="work-title"></h3><button class="circle" id="close" aria-label="Close viewer" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div id="media"></div>
+    <div class="viewer-bottom"><p id="prompt"></p><button class="text-button" data-copy="prompt"><svg><use href="#copy"/></svg><span>Copy prompt</span></button></div>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
