@@ -1,9 +1,20 @@
+const local = (en, es) => document.documentElement.lang === "es" ? es : en;
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const economical = () => reduce.matches || navigator.connection?.saveData;
 const icon = (node,id) => node.querySelector('use').setAttribute('href','#'+id);
 const two = n => String(n).padStart(2,'0');
 
+const captions = {
+  'Kinetic type':'Tipografía en movimiento', 'Title sequence':'Secuencia de títulos',
+  'Product film':'Video de producto', 'Generative motion':'Movimiento generativo',
+  'Visual identity':'Identidad visual', 'Data animation':'Animación de datos', Film:'Video',
+  'a rotating trefoil of 180 vermilion fins':'un trébol que gira con 180 aletas de color bermellón',
+  'a folded ring of polished silver plates':'un anillo plegado de placas de plata pulida',
+  'a six-petal lilac sculpture':'una escultura lila de seis pétalos',
+  Linear:'Lineal', 'Ease out':'Desaceleración', 'Ease in-out':'Aceleración y frenado', Overshoot:'Sobrepaso'
+};
+const caption = text => local(text, captions[text]);
 const works = [
   ['tempo','Tempo','Kinetic type','Animate TEMPO on a diagonal vermilion poster. Move the outlined rows against the solid type. Rotate a cream star on the same four-second loop.'],
   ['afterglow','Afterglow','Title sequence','Open on a film-grain sunset. Let seven mountain ridges drift at different speeds and keep the title Afterglow still enough to read. Close the loop in four seconds.'],
@@ -26,7 +37,7 @@ function paintTime(frame) {
   seek.value = frame;
   $('.ruler').style.setProperty('--pct',(100*frame/239)+'%');
   $('#now').textContent = '00:'+two(Math.floor(frame/30))+':'+two(frame%30);
-  seek.setAttribute('aria-valuetext','Frame '+(frame+1)+' of 240');
+  seek.setAttribute('aria-valuetext',local("Frame ", "Cuadro ")+(frame+1)+local(" of 240", " de 240"));
 }
 function tick(){
   if (!scrubbing) paintTime(Math.min(239,Math.floor(hero.currentTime*30)));
@@ -37,17 +48,17 @@ hero.addEventListener('pause',()=>cancelAnimationFrame(request));
 function updateHero(){
   const [id] = forms[index];
   icon(toggle,playing ? 'pause':'play');
-  toggle.setAttribute('aria-label',playing?'Pause animation':'Play animation');
+  toggle.setAttribute('aria-label',playing?local("Pause animation", "Pausar animación"):local("Play animation", "Reproducir animación"));
   if (!playing || !visible || modal.open || document.hidden || scrubbing) {
     hero.pause();
     return;
   }
-  if (!hero.hasAttribute('src')) hero.src = 'assets/'+id+'.mp4';
+  if (!hero.hasAttribute('src')) hero.src = '/motion-design-skill/assets/'+id+'.mp4';
   hero.play().catch(err=>{
     if (err.name==='AbortError' || forms[index][0]!==id) return;
     playing = false;
     updateHero();
-    if (err.name!=='NotAllowedError') notify('Could not play this clip.');
+    if (err.name!=='NotAllowedError') notify(local("Could not play this clip.", "No se pudo reproducir el video."));
   });
 }
 function changeForm(by){
@@ -55,8 +66,8 @@ function changeForm(by){
   const [id,title,alt] = forms[index];
   hero.pause();
   hero.removeAttribute('src');
-  hero.poster='assets/'+id+'.webp';
-  hero.setAttribute('aria-label',title+', '+alt);
+  hero.poster='/motion-design-skill/assets/'+id+'.webp';
+  hero.setAttribute('aria-label',title+', '+caption(alt));
   hero.load();
   $('#name').textContent=title;
   $('#number').textContent=two(index+1)+' / '+two(forms.length);
@@ -76,7 +87,7 @@ window.addEventListener('pointercancel',release);
 seek.addEventListener('input',()=>{
   const frame=Number(seek.value);
   hero.preload='auto';
-  if (!hero.hasAttribute('src')) hero.src='assets/'+forms[index][0]+'.mp4';
+  if (!hero.hasAttribute('src')) hero.src='/motion-design-skill/assets/'+forms[index][0]+'.mp4';
   hero.currentTime=(frame+.1)/30;
   paintTime(frame);
 });
@@ -94,7 +105,7 @@ function refresh(){
   updateHero();
   icon(previews,gallery?'pause':'play');
   previews.setAttribute('aria-pressed',String(gallery));
-  previews.querySelector('span').textContent=gallery?'Pause previews':'Play previews';
+  previews.querySelector('span').textContent=gallery?local("Pause previews", "Pausar vistas previas"):local("Play previews", "Reproducir vistas previas");
   videos.forEach(previewVideo);
 }
 const observer = new IntersectionObserver(entries=>{
@@ -112,11 +123,15 @@ for(const [i,work] of works.entries()){
   const [id,title,tag] = work;
   const item=document.createElement('button');
   item.className='card';
-  item.setAttribute('aria-label','Watch '+title+' — '+tag);
-  item.innerHTML='<div class="shot"><video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" poster="assets/'+id+'.webp" data-video="assets/'+id+'.mp4"></video></div>'+
-    '<div class="caption"><span class="index">'+two(i+1)+'</span><strong>'+title+'</strong><span class="tag">'+tag+'</span>'+
+  item.setAttribute('aria-label',local("Watch ", "Ver ")+title+' — '+caption(tag));
+  item.innerHTML='<div class="shot"><video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true" poster="/motion-design-skill/assets/'+id+'.webp" data-video="/motion-design-skill/assets/'+id+'.mp4"></video></div>'+
+    '<div class="caption"><span class="index">'+two(i+1)+'</span><strong>'+title+'</strong><span class="tag">'+caption(tag)+'</span>'+
     '<span class="corner"><svg><use href="#up"/></svg></span></div>';
   $('#grid').append(item);
+  document.addEventListener('site-language', () => {
+    item.querySelector('.tag').textContent=caption(tag);
+    item.setAttribute('aria-label', local('Watch ', 'Ver ')+title+' — '+caption(tag));
+  });
   item.onclick=()=>openFilm(work);
   observer.observe(item.querySelector('video'));
 }
@@ -127,8 +142,8 @@ function openFilm([id,title,tag,brief]){
   const film=document.createElement('video');
   film.controls=true;film.playsInline=true;
   film.loop=id!=='reel' && !reduce.matches;
-  film.src='assets/'+id+'.mp4';
-  film.setAttribute('aria-label',title+' — '+tag);
+  film.src='/motion-design-skill/assets/'+id+'.mp4';
+  film.setAttribute('aria-label',title+' — '+caption(tag));
   $('#media').replaceChildren(film);
   modal.showModal();refresh();
   film.play().catch(()=>{ /* Native controls remain available. */ });
@@ -154,10 +169,11 @@ const curves = [
 ];
 const balls=curves.map(([title,color,curve])=>{
   const row=document.createElement('div');
+  document.addEventListener('site-language', () => row.querySelector('strong').textContent=caption(title));
   row.className='track';
   row.style.setProperty('--tone',color);
   const points=Array.from({length:65},(_,i)=>(2+i*1.18)+','+(46-curve(i/64)*37)).join(' ');
-  row.innerHTML='<strong>'+title+'</strong><svg viewBox="0 0 80 50" aria-hidden="true"><polyline points="'+points+'"/></svg><div class="path"><i class="ball"></i></div>';
+  row.innerHTML='<strong>'+caption(title)+'</strong><svg viewBox="0 0 80 50" aria-hidden="true"><polyline points="'+points+'"/></svg><div class="path"><i class="ball"></i></div>';
   $('.tracks').append(row);
   return row.querySelector('.ball');
 });
@@ -192,6 +208,12 @@ document.addEventListener('visibilitychange',refresh);
 refresh();
 
 let toastTimer;
+document.addEventListener('site-language', () => {
+  const [,title,alt] = forms[index];
+  hero.setAttribute('aria-label', title+', '+caption(alt));
+  paintTime(Number(seek.value));
+  refresh();
+});
 function notify(message){
   const toast=$('.toast');
   (modal.open?modal:document.body).append(toast);
@@ -204,13 +226,13 @@ document.querySelectorAll('[data-copy]').forEach(btn=>{
     const node=document.getElementById(btn.dataset.copy);
     try{
       await navigator.clipboard.writeText(node.textContent);
-      icon(btn,'check');notify(node.id==='cli'?'Install command copied':'Prompt copied');
+      icon(btn,'check');notify(node.id==='cli'?local("Install command copied", "Comando de instalación copiado"):local("Prompt copied", "Pedido copiado"));
       clearTimeout(btn.resetTimer);
       btn.resetTimer=setTimeout(()=>icon(btn,'copy'),1800);
     }catch{
       const range=document.createRange();range.selectNodeContents(node);
       const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-      notify('Text selected. Use your copy shortcut.');
+      notify(local("Text selected. Use your copy shortcut.", "Texto seleccionado. Usá el atajo para copiar."));
     }
   });
 });
